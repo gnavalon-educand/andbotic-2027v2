@@ -10,6 +10,7 @@ def inline(m):
     return "data:image/webp;base64," + base64.b64encode(data).decode()
 
 out = re.sub(r"assets/([\w\-]+\.webp)", inline, html)
+out = out.replace("../codi-etic-andbotic-challenge.pdf", "codi-etic-andbotic-challenge.pdf")
 dest = os.path.join(os.path.dirname(here), "index.html")
 open(dest, "w", encoding="utf-8").write(out)
 print(f"{dest}: {len(out.encode('utf-8'))/1024:.0f} KB")
