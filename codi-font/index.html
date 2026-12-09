@@ -7,15 +7,15 @@
 <meta name="description" content="Andbòtic Challenge 2027, competició de robòtica educativa del Principat d'Andorra: normativa, taulell, missions i calculadora de puntuació.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
   --plum:#2B1747; --plum-2:#43246E; --plum-3:#5B3190; --magenta:#B23A8E;
   --yellow:#FFC53D; --yellow-d:#B98100; --blue:#2F7DE1; --green:#1F9D62;
   --red:#DE4C5C; --orange:#F28C38; --violet:#7B4CC2; --sky:#1E9DBF;
   --paper:#FBF7FF; --card:#FFFFFF; --ink:#24163A; --muted:#62567A; --line:#E7DEF3; --tint:#F3ECFC;
-  --display:"Baloo 2", "Trebuchet MS", system-ui, sans-serif;
-  --text:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --display:"Fredoka", "Segoe UI", system-ui, sans-serif;
+  --text:"Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
   --r-sm:10px; --r-md:16px; --r-lg:26px;
   --board:url(assets/board.webp);
 }
@@ -124,8 +124,8 @@ li::marker{color:var(--magenta)}
 .crop-5{aspect-ratio:628/167;background-size:149.68% 273.05%;background-position:50.32% 0.35%}
 .crop-6{aspect-ratio:1024/496;background-size:100% 100%}
 
-.intro{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
-.intro p{max-width:62ch}
+.intro{max-width:74ch}
+.intro p{max-width:68ch}
 .quote{border-left:6px solid var(--yellow);padding:.4rem 0 .4rem 1.1rem;font:600 1.3rem/1.35 var(--display);color:var(--plum-2);margin:1.2rem 0 0}
 .facts{display:grid;gap:.75rem}
 .fact{display:grid;grid-template-columns:auto 1fr;gap:.25rem 1rem;align-items:center;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:var(--r-md);padding:1rem 1.1rem;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s ease}
@@ -195,14 +195,17 @@ details[open] .chev{transform:rotate(180deg)}
 .rule-doc{--rc:var(--green);--rb:#E1F5EB}
 .rule-din{--rc:var(--red);--rb:#FDE8EA}
 
-.specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
+.specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem}
 @media (max-width:900px){.specs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.spec{background:var(--paper);border-radius:var(--r-md);padding:1rem;display:grid;gap:.5rem;align-content:start}
-.spec b{font:800 1.15rem/1.15 var(--display);color:var(--plum)}
-.spec span{font-size:.92rem;color:var(--muted);line-height:1.35}
-.spec svg{height:74px;width:auto;justify-self:start}
-.slots{display:flex;gap:.35rem}
-.slot{width:2.1rem;height:2.4rem;border-radius:8px;background:var(--plum);color:#fff;display:grid;place-items:center;font:800 1.1rem/1 var(--display)}
+@media (max-width:520px){.specs{grid-template-columns:1fr}}
+.spec{background:#fff;border:1.5px solid var(--line);border-top:4px solid var(--sc,var(--blue));border-radius:var(--r-md);padding:1.15rem 1.1rem 1.2rem;display:grid;gap:.55rem;align-content:start;box-shadow:0 8px 20px -16px rgba(43,23,71,.35)}
+.spec-vis{height:68px;display:flex;align-items:center}
+.spec-vis svg{height:64px;width:auto}
+.spec b{font:700 1.12rem/1.2 var(--display);color:var(--plum)}
+.spec > span{font-size:.91rem;color:var(--muted);line-height:1.45}
+.slots{display:flex;gap:.4rem;align-items:center}
+.slot{width:2.25rem;height:2.55rem;border-radius:10px;background:linear-gradient(180deg,var(--plum-2),var(--plum));color:#fff;display:grid;place-items:center;font:700 1.15rem/1 var(--display);box-shadow:inset 0 -3px 0 rgba(0,0,0,.28), 0 6px 12px -6px rgba(43,23,71,.5);position:relative}
+.slot:first-child{background:linear-gradient(180deg,var(--plum-3),var(--plum-2));color:var(--yellow)}
 
 .checklist{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}
 .checklist li{margin:0}
@@ -459,7 +462,7 @@ footer b{color:#fff;font-family:var(--display);font-size:1.05rem}
         <p class="org">Una iniciativa de l'<strong>Àrea de Desenvolupament Tecnològic Educatiu</strong> del <strong>Ministeri de Relacions Institucionals, Educació i Universitats</strong>.</p>
         <p class="hero-place"><strong>24 d’abril del 2027</strong> · Pavelló Prat Gran d’Escaldes-Engordany</p>
 
-        <div class="countdown" role="timer" aria-label="Compte enrere fins al 24 d'abril de 2027">
+        <div class="countdown" role="timer" aria-label="Compte enrere fins al 24 d'abril del 2027 a les 9 h">
           <h2 id="cd-title">Falten per a la competició</h2>
           <div class="bricks" id="cd-bricks">
             <div class="brick"><span class="num" id="cd-d">--</span><span class="lab">dies</span></div>
@@ -471,7 +474,8 @@ footer b{color:#fff;font-family:var(--display);font-size:1.05rem}
         </div>
 
         <div class="hero-ctas">
-          <button class="btn btn-yellow" type="button" data-go="missions">Descobreix les missions</button>
+          <button class="btn btn-yellow" type="button" data-go="inscripcions">Inscripcions</button>
+          <button class="btn btn-ghost" type="button" data-go="missions">Descobreix les missions</button>
           <button class="btn btn-ghost" type="button" data-go="calculadora">Calcula la puntuació</button>
         </div>
       </div>
@@ -484,31 +488,11 @@ footer b{color:#fff;font-family:var(--display);font-size:1.05rem}
   </div>
 
   <div class="section">
-    <div class="wrap intro">
-      <div>
+    <div class="wrap">
+      <div class="intro">
         <h2>Un viatge pel món de les emocions</h2>
         <p class="lead" style="margin-top:1rem">L'Andbòtic Challenge del Principat d'Andorra és una competició de robòtica educativa d'àmbit nacional. El repte d'aquesta quarta edició convida a explorar el nostre món interior a través d'un viatge per les emocions, descobrint i entenent tot allò que sentim en el nostre dia a dia.</p>
         <p class="quote">L'Spike Prime haurà de superar diversos reptes relacionats amb la gestió dels nostres sentiments.</p>
-      </div>
-      <div class="facts">
-        <button class="fact" type="button" data-go="normativa" data-target="r-equips" style="--c:var(--yellow-d)"><span class="big">3-4</span><strong>alumnes per equip</strong><span>De 4t, 5è, 6è, CM1 o CM2, amb un únic entrenador</span></button>
-        <button class="fact" type="button" data-go="normativa" data-target="r-robot" style="--c:var(--green)"><span class="big">1</span><strong>robot LEGO Education Spike Prime</strong><span>Dins d'una caixa de 250 × 250 × 250 mm i sense teleoperació</span></button>
-        <button class="fact" type="button" data-go="normativa" data-target="r-dinamica" style="--c:var(--blue)"><span class="big">3</span><strong>rondes de 2 minuts</strong><span>Compta la millor puntuació de les tres</span></button>
-        <button class="fact" type="button" data-go="missions" style="--c:var(--red)"><span class="big">8</span><strong>missions en 6 zones</strong><span>De la A a la H, en l'ordre que l'equip triï</span></button>
-      </div>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="wrap">
-      <div class="sec-head"><h2>Les zones del recorregut</h2><p class="lead">Cada zona del taulell representa una emoció o una manera de gestionar-la.</p></div>
-      <div class="zones-strip">
-        <button class="zchip z1" type="button" data-go="missions" data-target="zona-1"><span class="zn">Missions A i B</span><b>L'illa de l'alegria</b><small>Celebra els teus assoliments</small></button>
-        <button class="zchip z2" type="button" data-go="missions" data-target="zona-2"><span class="zn">Missió C</span><b>El laberint del sentir</b><small>Reconeix les teves emocions</small></button>
-        <button class="zchip z3" type="button" data-go="missions" data-target="zona-3"><span class="zn">Missions D i E</span><b>El volcà de la intensitat</b><small>Gestiona la teva ràbia</small></button>
-        <button class="zchip z4" type="button" data-go="missions" data-target="zona-4"><span class="zn">Missió F</span><b>El refugi de la calma</b><small>Cerca estratègies per gestionar les emocions</small></button>
-        <button class="zchip z5" type="button" data-go="missions" data-target="zona-5"><span class="zn">Missió G</span><b>El pas del perill</b><small>La por també és útil!</small></button>
-        <button class="zchip z6" type="button" data-go="missions" data-target="zona-6"><span class="zn">Missió H</span><b>Tornar a port segur</b><small>Dona't temps per fer una pausa</small></button>
       </div>
     </div>
   </div>
@@ -532,7 +516,7 @@ footer b{color:#fff;font-family:var(--display);font-size:1.05rem}
 
             <div class="ins-card">
               <h3>PER INSCRIURE-US</h3>
-              <p>En aquest formulari recollirem la informació relativa als equips d'alumnes i als entrenadors que participaran en la competició, que tindrà lloc el 24 d’abril de 2027</p>
+              <p>En aquest formulari recollirem la informació relativa als equips d'alumnes i als entrenadors que participaran en la competició, que tindrà lloc el 24 d’abril del 2027.</p>
               <div class="ins-actions">
                 <a class="btn btn-yellow" href="https://docs.google.com/forms/d/e/1FAIpQLSfZyKt5F1ABDJheJXAfT1wIfhcDQkywKuPKdSBslXMGZRuWNw/viewform?usp=header" target="_blank" rel="noopener noreferrer">Inscripció <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
               </div>
@@ -624,23 +608,31 @@ footer b{color:#fff;font-family:var(--display);font-size:1.05rem}
           </summary>
           <div class="r-body">
             <div class="specs">
-              <div class="spec">
-                <svg viewBox="0 0 120 90" aria-hidden="true"><path d="M60 8l42 18v40L60 84 18 66V26z" fill="#E6F0FD" stroke="#2F7DE1" stroke-width="3" stroke-linejoin="round"/><path d="M18 26l42 18 42-18M60 44v40" fill="none" stroke="#2F7DE1" stroke-width="3" stroke-linejoin="round"/><text x="60" y="30" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="13" fill="#2B1747">250 mm</text></svg>
+              <div class="spec" style="--sc:var(--blue)">
+                <div class="spec-vis" aria-hidden="true">
+                  <svg viewBox="0 0 80 72"><rect x="2" y="2" width="76" height="68" rx="16" fill="#EDF4FE"/><path d="M40 12l22 10-22 10-22-10z" fill="#9BC4F8"/><path d="M18 22l22 10v26L18 48z" fill="#5B9BF0"/><path d="M62 22l-22 10v26l22-10z" fill="#2F7DE1"/><path d="M40 12l22 10v26L40 58 18 48V22zM18 22l22 10 22-10M40 32v26" fill="none" stroke="#1E5BB8" stroke-width="2" stroke-linejoin="round"/></svg>
+                </div>
                 <b>250 × 250 × 250 mm</b>
                 <span>El robot ha de cabre completament dins de la caixa de verificació abans de començar. Un cop iniciada la partida, pot desplegar-se o expandir-se.</span>
               </div>
-              <div class="spec">
-                <div class="slots" aria-hidden="true"><span class="slot">0</span><span class="slot">1</span><span class="slot">2</span><span class="slot">3</span></div>
+              <div class="spec" style="--sc:var(--violet)">
+                <div class="spec-vis" aria-hidden="true">
+                  <div class="slots"><span class="slot">0</span><span class="slot">1</span><span class="slot">2</span><span class="slot">3</span></div>
+                </div>
                 <b>Màxim 4 programes</b>
                 <span>Guardats i numerats obligatòriament a les memòries 0, 1, 2 i 3 del Spike Prime.</span>
               </div>
-              <div class="spec">
-                <svg viewBox="0 0 120 90" aria-hidden="true"><rect x="22" y="30" width="76" height="40" rx="18" fill="#FDE8EA" stroke="#DE4C5C" stroke-width="3"/><path d="M40 42v16M32 50h16" stroke="#DE4C5C" stroke-width="3" stroke-linecap="round"/><circle cx="78" cy="45" r="4" fill="#DE4C5C"/><circle cx="86" cy="55" r="4" fill="#DE4C5C"/><path d="M14 80L106 14" stroke="#2B1747" stroke-width="5" stroke-linecap="round"/></svg>
+              <div class="spec" style="--sc:var(--red)">
+                <div class="spec-vis" aria-hidden="true">
+                  <svg viewBox="0 0 80 72"><rect x="2" y="2" width="76" height="68" rx="16" fill="#FDECEF"/><rect x="16" y="23" width="48" height="26" rx="13" fill="#fff" stroke="#DE4C5C" stroke-width="2.5"/><path d="M29 31v10M24 36h10" stroke="#DE4C5C" stroke-width="2.5" stroke-linecap="round"/><circle cx="49" cy="33" r="2.6" fill="#DE4C5C"/><circle cx="55" cy="39" r="2.6" fill="#DE4C5C"/><path d="M19 53L61 19" stroke="#FDECEF" stroke-width="8" stroke-linecap="round"/><path d="M19 53L61 19" stroke="#C2334A" stroke-width="3.5" stroke-linecap="round"/></svg>
+                </div>
                 <b>Sense teleoperació</b>
                 <span>Totes les missions s'executen amb programes carregats prèviament a la unitat.</span>
               </div>
-              <div class="spec">
-                <svg viewBox="0 0 120 90" aria-hidden="true"><rect x="30" y="18" width="60" height="58" rx="10" fill="#FFF4D6" stroke="#C98A00" stroke-width="3"/><rect x="42" y="30" width="36" height="22" rx="4" fill="#fff" stroke="#C98A00" stroke-width="3"/><circle cx="60" cy="64" r="5" fill="#C98A00"/></svg>
+              <div class="spec" style="--sc:var(--yellow-d)">
+                <div class="spec-vis" aria-hidden="true">
+                  <svg viewBox="0 0 80 72"><rect x="2" y="2" width="76" height="68" rx="16" fill="#FFF7DF"/><rect x="17" y="10" width="46" height="52" rx="9" fill="#FFC53D" stroke="#C98A00" stroke-width="2"/><rect x="21" y="14" width="38" height="44" rx="6" fill="#fff"/><g fill="#FFC53D"><rect x="28" y="20" width="4" height="4" rx="1"/><rect x="34" y="20" width="4" height="4" rx="1"/><rect x="40" y="20" width="4" height="4" rx="1"/><rect x="46" y="20" width="4" height="4" rx="1"/><rect x="28" y="26" width="4" height="4" rx="1"/><rect x="46" y="26" width="4" height="4" rx="1"/><rect x="28" y="32" width="4" height="4" rx="1"/><rect x="34" y="32" width="4" height="4" rx="1"/><rect x="40" y="32" width="4" height="4" rx="1"/><rect x="46" y="32" width="4" height="4" rx="1"/></g><circle cx="40" cy="48" r="5.5" fill="#E6F0FD" stroke="#2F7DE1" stroke-width="2"/><path d="M27 48l3-2.2v4.4zM53 48l-3-2.2v4.4z" fill="#9E94B3"/></svg>
+                </div>
                 <b>Electrònica 100% Spike</b>
                 <span>Cervell, motors i sensors han de ser Spike. Programació amb l'entorn oficial de Spike.</span>
               </div>
@@ -808,7 +800,7 @@ footer b{color:#fff;font-family:var(--display);font-size:1.05rem}
           <div class="obj-media"><img src="assets/cubs-emocions.webp" alt="Els quatre cubs de les emocions de LEGO: verd, vermell, blau i groc" width="668" height="174" loading="lazy"></div>
           <div class="obj-body">
             <h3><span class="qty">×4</span>Cubs de les emocions</h3>
-            <p>4 cubs equipats amb una pilota de ping-pong blanca que representen les diferents emocions a classificar.</p>
+            <p>4 cubs equipats amb una pilota de ping-pong que representen les diferents emocions a classificar.</p>
             <ul class="emo">
               <li><i style="background:var(--yellow)"></i>Groc: alegria</li>
               <li><i style="background:var(--green)"></i>Verd: fàstic</li>
@@ -823,9 +815,9 @@ footer b{color:#fff;font-family:var(--display);font-size:1.05rem}
           </div>
         </article>
         <article class="obj">
-          <div class="obj-media"><img src="assets/torre-furia.webp" alt="Torre de la Fúria: sis cubs vermells apilats" width="245" height="327" loading="lazy"><img src="assets/cubs-furia.webp" alt="Detall de dos cubs vermells de la torre" width="473" height="210" loading="lazy" style="max-width:55%"></div>
+          <div class="obj-media"><img src="assets/torre-furia.webp" alt="Torre de la Ràbia: sis cubs vermells apilats" width="245" height="327" loading="lazy"><img src="assets/cubs-furia.webp" alt="Detall de dos cubs vermells de la torre" width="473" height="210" loading="lazy" style="max-width:55%"></div>
           <div class="obj-body">
-            <h3><span class="qty">×6</span>La torre de la Fúria</h3>
+            <h3><span class="qty">×6</span>La torre de la Ràbia</h3>
             <p>Una torre lleugera construïda amb 6 cubs vermells fets amb peces de LEGO situada a la zona del volcà.</p>
             <p style="margin:0">La torre ha d'estar construïda exactament com es veu a la imatge. També s'ha de col·locar completament dins del quadrat blau clar i tocant el cor.</p>
           </div>
@@ -933,13 +925,13 @@ footer b{color:#fff;font-family:var(--display);font-size:1.05rem}
             <p class="goal"><svg class="icon"><use href="#i-heart"/></svg><span>Canalitzar l'energia i aprendre a graduar la intensitat i els impulsos.</span></p>
           </div>
           <div class="mission">
-            <div class="mhead"><span class="letter">D</span><h4>Enderrocar la torre de la fúria</h4><span class="pts"><span class="pt max">10 punts</span></span></div>
-            <p>El robot ha d'enderrocar la torre de la fúria.</p>
+            <div class="mhead"><span class="letter">D</span><h4>Enderrocar la torre de la ràbia</h4><span class="pts"><span class="pt max">10 punts</span></span></div>
+            <p>El robot ha d'enderrocar la torre de la ràbia.</p>
             <p class="crit"><b>Quan compta:</b> la torre està enderrocada si 4 o més cubs vermells toquen la lona.</p>
           </div>
           <div class="mission">
             <div class="mhead"><span class="letter">E</span><h4>Els cubs vermells, dins la zona</h4><span class="pts"><span class="pt">1 per cub</span><span class="pt max">màx. 6</span></span></div>
-            <p>El robot ha de deixar els cubs vermells de la torre de la fúria parcialment continguts dins de la zona delimitada, sense sortir-se'n i tocant la lona.</p>
+            <p>El robot ha de deixar els cubs vermells de la torre de la ràbia parcialment continguts dins de la zona delimitada, sense sortir-se'n i tocant la lona.</p>
             <p class="crit"><b>Quan compta:</b> perquè un cub sigui vàlid, ha de tenir una de les seves dues bases més amples descansant completament sobre el tapet de competició, sense quedar penjat, inclinat o recolzat de manera inestable sobre cap altre objecte.</p>
             <figure class="example"><img src="assets/exemple-missio-e.webp" alt="Quatre cubs vermells: dos marcats amb una creu perquè estan inclinats o de costat, i dos de vàlids recolzats sobre una base ampla" width="640" height="227" loading="lazy"><figcaption>Exemple: els 2 cubs sense creu sumarien punts si estiguessin parcialment dins de la zona; els que tenen la creu no sumarien.</figcaption></figure>
           </div>
@@ -958,8 +950,8 @@ footer b{color:#fff;font-family:var(--display);font-size:1.05rem}
           </div>
           <div class="mission">
             <div class="mhead"><span class="letter">F</span><h4>Multiplicador de benestar</h4><span class="pts"><span class="pt">×1 a ×5</span><span class="pt max">màx. 30</span></span></div>
-            <p>El robot ha de recollir els cubs grocs situats a les zones de benestar (família, amics, passions, diversió i relaxació) i col·locar-los completament dins de la zona central, on es troba el volcà de la intensitat, per activar un multiplicador de punts basat en el nombre de cubs de la fúria que hi ha a la zona.</p>
-            <p class="crit"><b>Com es calcula:</b> els punts corresponents als cubs de la fúria (missió E) es multipliquen pel nombre de cubs de benestar transportats.</p>
+            <p>El robot ha de recollir els cubs grocs situats a les zones de benestar (família, amics, passions, diversió i relaxació) i col·locar-los completament dins de la zona central, on es troba el volcà de la intensitat, per activar un multiplicador de punts basat en el nombre de cubs de la ràbia que hi ha a la zona.</p>
+            <p class="crit"><b>Com es calcula:</b> els punts corresponents als cubs de la ràbia (missió E) es multipliquen pel nombre de cubs de benestar transportats.</p>
             <div class="mult" aria-label="Multiplicadors possibles"><span>×1</span><span>×2</span><span>×3</span><span>×4</span><span>×5</span></div>
           </div>
         </div>
@@ -1023,19 +1015,19 @@ footer b{color:#fff;font-family:var(--display);font-size:1.05rem}
           <ul>
             <li>el ball de la missió de l'alegria (B),</li>
             <li>la distància de frenada amb la creu a la prova del perill (G),</li>
-            <li>l'enderrocament de la torre de la fúria (D).</li>
+            <li>l'enderrocament de la torre de la ràbia (D).</li>
           </ul>
         </div>
       </div>
 
       <div class="defs" style="margin-top:1.25rem">
         <div class="def">
-          <svg viewBox="0 0 300 130" role="img" aria-label="Esquema: un robot amb una part dins de la zona i una part fora"><rect x="20" y="15" width="170" height="100" rx="6" fill="#EFE7FB" stroke="#24163A" stroke-width="5"/><text x="105" y="70" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="700" font-size="16" fill="#62567A">zona</text><rect x="160" y="40" width="80" height="56" rx="10" fill="#2F7DE1" opacity=".9"/><circle cx="178" cy="100" r="9" fill="#24163A"/><circle cx="222" cy="100" r="9" fill="#24163A"/><path d="M252 30l20-14" stroke="#1F9D62" stroke-width="5" stroke-linecap="round"/><path d="M262 40l9 9 18-22" fill="none" stroke="#1F9D62" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0"/></svg>
+          <svg viewBox="0 0 300 130" role="img" aria-label="Esquema: un robot amb una part dins de la zona i una part fora"><rect x="20" y="15" width="170" height="100" rx="6" fill="#EFE7FB" stroke="#24163A" stroke-width="5"/><text x="105" y="70" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="16" fill="#62567A">zona</text><rect x="160" y="40" width="80" height="56" rx="10" fill="#2F7DE1" opacity=".9"/><circle cx="178" cy="100" r="9" fill="#24163A"/><circle cx="222" cy="100" r="9" fill="#24163A"/></svg>
           <h3>Estar <em>parcialment</em></h3>
-          <p style="margin:0">Almenys una part del robot (encara que sigui una roda) o dels cubs de la torre de la fúria es troba dins o trepitja el límit de la zona assignada, sense necessitat d'entrar-hi del tot. També s'aplica al contacte parcial del robot amb la base de sortida, que permet a l'equip agafar-lo, ressituar-lo o modificar-lo.</p>
+          <p style="margin:0">Almenys una part del robot (encara que sigui una roda) o dels cubs de la torre de la ràbia es troba dins o trepitja el límit de la zona assignada, sense necessitat d'entrar-hi del tot. També s'aplica al contacte parcial del robot amb la base de sortida, que permet a l'equip agafar-lo, ressituar-lo o modificar-lo.</p>
         </div>
         <div class="def">
-          <svg viewBox="0 0 300 130" role="img" aria-label="Esquema: un robot del tot dins de la zona, tocant el límit negre"><rect x="20" y="15" width="200" height="100" rx="6" fill="#E1F5EB" stroke="#24163A" stroke-width="5"/><text x="70" y="70" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="700" font-size="16" fill="#62567A">zona</text><rect x="122" y="30" width="96" height="62" rx="10" fill="#2F7DE1" opacity=".9"/><circle cx="142" cy="96" r="9" fill="#24163A"/><circle cx="198" cy="96" r="9" fill="#24163A"/></svg>
+          <svg viewBox="0 0 300 130" role="img" aria-label="Esquema: un robot del tot dins de la zona, tocant el límit negre"><rect x="20" y="15" width="200" height="100" rx="6" fill="#E1F5EB" stroke="#24163A" stroke-width="5"/><text x="70" y="70" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="16" fill="#62567A">zona</text><rect x="122" y="30" width="96" height="62" rx="10" fill="#2F7DE1" opacity=".9"/><circle cx="142" cy="96" r="9" fill="#24163A"/><circle cx="198" cy="96" r="9" fill="#24163A"/></svg>
           <h3>Estar <em>completament</em></h3>
           <p style="margin:0">Tota la projecció física de l'element, l'objecte o el robot, sense excepció de cap part, queda dins de l'espai delimitat. El límit negre s'inclou: val estar per damunt o a l'interior de la línia o perímetre marcat.</p>
         </div>
@@ -1093,7 +1085,7 @@ footer b{color:#fff;font-family:var(--display);font-size:1.05rem}
             <h3>El volcà de la intensitat</h3>
             <div class="crow">
               <span class="letter">D</span>
-              <span class="ct"><b>Torre de la fúria enderrocada</b><span>4 o més cubs vermells toquen la lona · 10 punts</span></span>
+              <span class="ct"><b>Torre de la ràbia enderrocada</b><span>4 o més cubs vermells toquen la lona · 10 punts</span></span>
               <div class="ctrl"><label class="switch"><input type="checkbox" name="d" aria-label="Missió D aconseguida"></label></div>
             </div>
             <div class="crow">
@@ -1213,7 +1205,7 @@ footer b{color:#fff;font-family:var(--display);font-size:1.05rem}
   /* Configuració: enganxeu aquí l'enllaç al Codi Ètic quan el tingueu (deixeu-lo buit per amagar-lo). */
   var CONFIG = {
     codiEticUrl: "",
-    dataCompeticio: "2027-04-24T00:00:00+02:00"
+    dataCompeticio: "2027-04-24T09:00:00+02:00"
   };
 
   var store = {
@@ -1314,7 +1306,7 @@ footer b{color:#fff;font-family:var(--display);font-size:1.05rem}
     {n:2, cls:"z2", name:"El laberint del sentir", sub:"Reconeix les teves emocions", m:"Missió C", x:81, y:62,
      txt:"El robot porta el cub de l'emoció, amb la pilota a sobre, a la zona del seu mateix color."},
     {n:3, cls:"z3", name:"El volcà de la intensitat", sub:"Gestiona la teva ràbia", m:"Missions D i E", x:52, y:47,
-     txt:"El robot enderroca la torre de la fúria i deixa els cubs vermells dins la zona, tocant la lona."},
+     txt:"El robot enderroca la torre de la ràbia i deixa els cubs vermells dins la zona, tocant la lona."},
     {n:4, cls:"z4", name:"El refugi de la calma", sub:"Cerca estratègies per gestionar les emocions", m:"Missió F", x:45.5, y:67,
      txt:"El robot recull els cubs grocs de les zones de benestar (família, amics, passions, diversió i relaxació) i els porta a la zona central."},
     {n:5, cls:"z5", name:"El pas del perill", sub:"La por també és útil!", m:"Missió G", x:40, y:20,
