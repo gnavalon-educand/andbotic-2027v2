@@ -40,7 +40,7 @@ li::marker{color:var(--magenta)}
 .top{position:sticky;top:0;z-index:30;background:var(--plum);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.08)}
 .top .wrap{display:flex;align-items:center;gap:1.25rem;min-height:64px}
 .brand{display:flex;align-items:center;gap:.6rem;color:#fff;text-decoration:none;font:700 1.12rem/1 var(--display);white-space:nowrap;background:none;border:0;padding:0;cursor:pointer}
-.brand svg{width:44px;height:26px}
+.brand-logo{width:42px;height:42px;object-fit:contain;flex:none}
 .tabs{display:flex;gap:.25rem;margin-left:auto;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .tabs::-webkit-scrollbar{display:none}
 .tab{appearance:none;border:0;background:none;color:#E9DDFB;font:600 1rem/1 var(--display);padding:.7rem .85rem .6rem;border-radius:12px;cursor:pointer;display:flex;align-items:center;gap:.45rem;white-space:nowrap;position:relative}
@@ -107,6 +107,7 @@ li::marker{color:var(--magenta)}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
 
 .hero-board{perspective:1400px}
+.hero-board .emocions-logo{width:clamp(150px,22vw,210px);height:auto;margin:0 auto 1.25rem}
 .hero-board .tilt{transform:rotateX(16deg) rotateZ(-3deg);transform-origin:50% 60%;border-radius:18px;padding:10px;background:rgba(255,255,255,.12);box-shadow:0 40px 60px -20px rgba(0,0,0,.6)}
 .hero-board .lona{border-radius:10px}
 .hero-board figcaption{margin-top:1.4rem;text-align:center;color:#D9C9F0;font-size:.92rem}
@@ -434,7 +435,7 @@ footer b{color:#fff;font-family:var(--display);font-size:1.05rem}
 <header class="top">
   <div class="wrap">
     <button class="brand" type="button" data-go="inici" aria-label="Andbòtic Challenge 2027, anar a l'inici">
-      <svg viewBox="0 0 88 52" aria-hidden="true"><circle cx="16" cy="26" r="15" fill="#FFC53D"/><circle cx="34" cy="26" r="15" fill="#1F9D62" opacity=".95"/><circle cx="52" cy="26" r="15" fill="#2F7DE1" opacity=".95"/><circle cx="70" cy="26" r="15" fill="#DE4C5C" opacity=".95"/></svg>
+      <img class="brand-logo" src="assets/logo-robot.webp" alt="" width="42" height="42">
       Andbòtic Challenge 2027
     </button>
     <nav class="tabs" role="tablist" aria-label="Seccions">
@@ -475,6 +476,7 @@ footer b{color:#fff;font-family:var(--display);font-size:1.05rem}
         </div>
       </div>
       <figure class="hero-board" style="margin:0">
+        <img class="emocions-logo" src="assets/logo-emocions.webp" alt="Logotip e-mocions" width="210" height="159">
         <div class="tilt"><div class="lona" role="img" aria-label="Lona del taulell de joc amb les zones del viatge per les emocions"></div></div>
         <figcaption>El taulell de joc: un viatge pel món de les emocions</figcaption>
       </figure>
