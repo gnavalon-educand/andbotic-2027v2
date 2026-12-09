@@ -87,12 +87,12 @@ li::marker{color:var(--magenta)}
    linear-gradient(180deg,var(--plum) 0%,#3A1D60 100%);
   color:#fff;padding:clamp(2.25rem,5vw,4rem) 0 clamp(2.75rem,6vw,4.5rem);overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
-.hero-date{display:inline-flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.1);border-radius:999px;padding:.45rem 1rem .4rem .55rem;font:700 1.05rem/1 var(--display);margin-bottom:1.1rem}
-.hero-date b{background:var(--yellow);color:var(--plum);border-radius:999px;padding:.38rem .7rem .3rem;font-weight:800}
 .hero h1{font-size:clamp(2.6rem,6.4vw,4.6rem);font-weight:800;letter-spacing:-.02em;line-height:.98}
 .hero h1 span{display:block;font-size:.5em;font-weight:600;letter-spacing:0;line-height:1.15;margin-top:.55rem;color:#F5E9FF}
-.org{margin:1.1rem 0 0;color:#D9C9F0;font-size:.98rem;max-width:46ch}
+.org{margin:1.1rem 0 0;color:#D9C9F0;font-size:.98rem;max-width:48ch}
 .org strong{color:#fff;font-weight:700}
+.hero-place{margin:.85rem 0 0;color:#F5E9FF;font:600 1.06rem/1.4 var(--display)}
+.hero-place strong{color:var(--yellow);font-weight:800}
 
 .countdown{margin-top:2rem}
 .countdown h2{font-size:1.05rem;font-weight:600;color:#E3D4F7;margin-bottom:1.15rem;font-family:var(--text);letter-spacing:0}
@@ -115,13 +115,13 @@ li::marker{color:var(--magenta)}
   .hero-board .tilt{transform:rotateX(10deg) rotateZ(-2deg)}
 }
 
-.lona{background-image:var(--board);background-size:100% 100%;aspect-ratio:940/456;width:100%}
+.lona{background-image:var(--board);background-size:100% 100%;aspect-ratio:1024/496;width:100%}
 .crop{background-image:var(--board);background-repeat:no-repeat;border-radius:var(--r-md);width:100%}
 .crop-1{aspect-ratio:352/341;background-size:267.05% 133.72%;background-position:0% 100%}
 .crop-2{aspect-ratio:365/316;background-size:257.53% 144.30%;background-position:100% 100%}
 .crop-3{aspect-ratio:342/337;background-size:274.85% 135.31%;background-position:51.34% 99.16%}
 .crop-5{aspect-ratio:628/167;background-size:149.68% 273.05%;background-position:50.32% 0.35%}
-.crop-6{aspect-ratio:940/456;background-size:100% 100%}
+.crop-6{aspect-ratio:1024/496;background-size:100% 100%}
 
 .intro{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
 .intro p{max-width:62ch}
@@ -149,6 +149,25 @@ li::marker{color:var(--magenta)}
 .z4{--zc:var(--green);--zb:#E1F5EB}
 .z5{--zc:var(--violet);--zb:#EFE7FB}
 .z6{--zc:var(--sky);--zb:#E1F4F9}
+
+/* ---------- INSCRIPCIONS ---------- */
+.ins-stack{display:grid;gap:1.5rem}
+.ins-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1.5rem;align-items:center}
+@media (max-width:900px){.ins-grid{grid-template-columns:1fr}}
+.ins-main{display:grid;gap:1.25rem}
+.ins-banner{display:flex;align-items:center;gap:.85rem;background:var(--plum);color:#fff;border-radius:var(--r-lg);padding:1.25rem 1.5rem;font:700 1.2rem/1.3 var(--display);box-shadow:0 14px 30px -18px rgba(43,23,71,.6)}
+.ins-banner .icon{color:var(--yellow);width:1.6em;height:1.6em}
+.ins-card{background:var(--card);border:2px solid var(--line);border-top:6px solid var(--yellow);border-radius:var(--r-lg);padding:clamp(1.4rem,3vw,2rem)}
+.ins-card h3{font-size:1.3rem;letter-spacing:.02em;color:var(--plum);margin-bottom:.7rem}
+.ins-card p{max-width:64ch}
+.ins-actions{margin-top:1.25rem}
+.ins-figure{margin:0;background:var(--card);border:2px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:0 18px 36px -22px rgba(43,23,71,.35)}
+.ins-figure img{width:100%;height:auto}
+.ins-privacy{background:var(--card);border:2px solid var(--line);border-radius:var(--r-lg);padding:clamp(1.3rem,3vw,1.8rem)}
+.ins-privacy-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.75rem;color:var(--plum-2)}
+.ins-privacy-head h3{font-size:1.15rem;letter-spacing:.02em}
+.ins-privacy p{color:var(--muted);max-width:78ch}
+.ins-privacy p:last-child{margin-bottom:0}
 
 /* ---------- NORMATIVA ---------- */
 .acc{display:grid;gap:1rem}
@@ -407,6 +426,9 @@ footer b{color:#fff;font-family:var(--display);font-size:1.05rem}
   <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></symbol>
   <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/></symbol>
   <symbol id="i-wall" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M12 9.7v4.6M6 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9.5 12l2 2 3.5-4"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M10 14L20 4"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
 </svg>
 
 <header class="top">
@@ -417,6 +439,7 @@ footer b{color:#fff;font-family:var(--display);font-size:1.05rem}
     </button>
     <nav class="tabs" role="tablist" aria-label="Seccions">
       <button class="tab" role="tab" id="t-inici" aria-controls="inici" aria-selected="true"><svg class="icon"><use href="#i-home"/></svg>Inici</button>
+      <button class="tab" role="tab" id="t-inscripcions" aria-controls="inscripcions" aria-selected="false" tabindex="-1"><svg class="icon"><use href="#i-edit"/></svg>Inscripcions</button>
       <button class="tab" role="tab" id="t-normativa" aria-controls="normativa" aria-selected="false" tabindex="-1"><svg class="icon"><use href="#i-book"/></svg>Normativa</button>
       <button class="tab" role="tab" id="t-taulell" aria-controls="taulell" aria-selected="false" tabindex="-1"><svg class="icon"><use href="#i-map"/></svg>Taulell i objectes</button>
       <button class="tab" role="tab" id="t-missions" aria-controls="missions" aria-selected="false" tabindex="-1"><svg class="icon"><use href="#i-flag"/></svg>Missions</button>
@@ -431,9 +454,9 @@ footer b{color:#fff;font-family:var(--display);font-size:1.05rem}
   <div class="hero">
     <div class="wrap">
       <div>
-        <p class="hero-date"><b>24 d'abril</b> 2027</p>
         <h1>Andbòtic Challenge 2027<span>e-mocions: un recorregut per descobrir, programar i sentir</span></h1>
-        <p class="org">Organitza el <strong>Ministeri de Relacions Institucionals, Educació i Universitats</strong>, mitjançant l'<strong>Àrea de Desenvolupament Tecnològic Educatiu</strong>.</p>
+        <p class="org">Una iniciativa de l'<strong>Àrea de Desenvolupament Tecnològic Educatiu</strong> del <strong>Ministeri de Relacions Institucionals, Educació i Universitats</strong>.</p>
+        <p class="hero-place"><strong>24 d’abril del 2027</strong> · Pavelló Prat Gran d’Escaldes-Engordany</p>
 
         <div class="countdown" role="timer" aria-label="Compte enrere fins al 24 d'abril de 2027">
           <h2 id="cd-title">Falten per a la competició</h2>
@@ -484,6 +507,49 @@ footer b{color:#fff;font-family:var(--display);font-size:1.05rem}
         <button class="zchip z4" type="button" data-go="missions" data-target="zona-4"><span class="zn">Missió F</span><b>El refugi de la calma</b><small>Cerca estratègies per gestionar les emocions</small></button>
         <button class="zchip z5" type="button" data-go="missions" data-target="zona-5"><span class="zn">Missió G</span><b>El pas del perill</b><small>La por també és útil!</small></button>
         <button class="zchip z6" type="button" data-go="missions" data-target="zona-6"><span class="zn">Missió H</span><b>Tornar a port segur</b><small>Dona't temps per fer una pausa</small></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== INSCRIPCIONS =================== -->
+<section class="panel" id="inscripcions" role="tabpanel" aria-labelledby="t-inscripcions" hidden>
+  <div class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Inscripcions</h2>
+      </div>
+
+      <div class="ins-stack">
+        <div class="ins-grid">
+          <div class="ins-main">
+            <div class="ins-banner">
+              <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+              <span>Les inscripcions s’obriran l’1 de març del 2027</span>
+            </div>
+
+            <div class="ins-card">
+              <h3>PER INSCRIURE-US</h3>
+              <p>En aquest formulari recollirem la informació relativa als equips d'alumnes i als entrenadors que participaran en la competició, que tindrà lloc el 24 d’abril de 2027</p>
+              <div class="ins-actions">
+                <a class="btn btn-yellow" href="https://docs.google.com/forms/d/e/1FAIpQLSfZyKt5F1ABDJheJXAfT1wIfhcDQkywKuPKdSBslXMGZRuWNw/viewform?usp=header" target="_blank" rel="noopener noreferrer">Inscripció <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+              </div>
+            </div>
+          </div>
+
+          <figure class="ins-figure">
+            <img src="assets/inscripcions.webp" alt="Il·lustració de robots fent cua a la taula d'inscripcions de l'Andbòtic Challenge" width="1024" height="575" loading="lazy">
+          </figure>
+        </div>
+
+        <div class="ins-privacy">
+          <div class="ins-privacy-head">
+            <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+            <h3>PROTECCIÓ DE DADES</h3>
+          </div>
+          <p>Les dades que es recullen en aquest formulari són de caràcter personal i seran utilitzades de manera única i exclusiva per l'equip de l'Àrea de Desenvolupament Tecnològic Educatiu encarregat de l'organització del concurs per confegir l'ordre de participació dels equips.</p>
+          <p>De la informació recollida, només el nom de l'equip es compartirà amb els àrbitres de la competició.</p>
+        </div>
       </div>
     </div>
   </div>
