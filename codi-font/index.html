@@ -1140,10 +1140,10 @@ footer b{color:#fff;font-family:var(--display);font-size:1.05rem}
             <div class="crow">
               <span class="letter">−5</span>
               <span class="ct"><b>Aturades per reprendre</b><span>L'equip compta amb un saldo inicial de 30 punts. Cada vegada que es retorni el robot a la base, es restaran 5 punts d'aquest saldo, fins a un màxim de 6 penalitzacions (esgotant els 30 punts inicials).</span></span>
-              <div class="ctrl"><div class="stepper" data-name="stops" data-min="0" data-max="6">
-                <button type="button" data-step="-1" aria-label="Una aturada menys">−</button>
-                <output id="out-stops" aria-live="polite">0</output>
-                <button type="button" data-step="1" aria-label="Una aturada més">+</button>
+              <div class="ctrl"><div class="stepper" data-name="stops" data-min="0" data-max="30">
+                <button type="button" data-step="-5" aria-label="Resta 5 punts per una aturada">−</button>
+                <output id="out-stops" aria-live="polite">30</output>
+                <button type="button" data-step="5" aria-label="Suma 5 punts (desfés una aturada)">+</button>
               </div></div>
             </div>
           </div>
@@ -1355,7 +1355,7 @@ footer b{color:#fff;font-family:var(--display);font-size:1.05rem}
 
   /* ---------- Calculadora ---------- */
   var form = $("#calc-form");
-  var steps = { e: 0, stops: 0 };
+  var steps = { e: 0, stops: 30 };
   var MAX = 160; // A30 + B5 + C20 + D10 + (E×F)30 + G30 + H5 + saldo inicial 30
 
   function val(name){ var el = form.querySelector('[name="' + name + '"]:checked'); return el ? +el.value : 0; }
@@ -1365,8 +1365,8 @@ footer b{color:#fff;font-family:var(--display);font-size:1.05rem}
     var a = val("a") * 15, b = on("b") ? 5 : 0, c = on("c") ? 20 : 0, d = on("d") ? 10 : 0;
     var nf = val("f"), mult = Math.max(1, nf), ef = steps.e * mult;
     var g = on("g") ? 30 : 0, h = on("h") ? 5 : 0;
-    var pb = on("ball") ? -5 : 0, ps = 30 - 5 * steps.stops;
-    var total = a + b + c + d + ef + g + h + pb + ps;
+    var pb = on("ball") ? -5 : 0, ps = steps.stops;
+    var total = Math.max(0, a + b + c + d + ef + g + h + pb + ps);
     return {a:a,b:b,c:c,d:d,e:steps.e,nf:nf,mult:mult,ef:ef,g:g,h:h,pb:pb,ps:ps,total:total};
   }
 
@@ -1406,12 +1406,13 @@ footer b{color:#fff;font-family:var(--display);font-size:1.05rem}
       row("G · El pas del perill", r.g) +
       row("H · Retorn a port segur", r.h) +
       row("Pilota caiguda", r.pb, true) +
-      row("Aturades per reprendre (" + steps.stops + "/6)", r.ps);
+      row("Aturades per reprendre (" + ((30 - steps.stops) / 5) + "/6)", r.ps);
     $("#hint-c").classList.toggle("on", on("c") && on("ball"));
     $$(".stepper").forEach(function(s){
       var n = s.dataset.name, min = +s.dataset.min, max = +s.dataset.max;
-      s.querySelector('[data-step="-1"]').disabled = steps[n] <= min;
-      s.querySelector('[data-step="1"]').disabled = steps[n] >= max;
+      var dec = s.querySelector('[data-step^="-"]'), inc = s.querySelector('[data-step]:not([data-step^="-"])');
+      dec.disabled = steps[n] <= min;
+      inc.disabled = steps[n] >= max;
       document.getElementById("out-" + n).textContent = steps[n];
     });
     return r;
@@ -1427,7 +1428,7 @@ footer b{color:#fff;font-family:var(--display);font-size:1.05rem}
     });
   });
   $("#reset").addEventListener("click", function(){
-    form.reset(); steps.e = 0; steps.stops = 0; render();
+    form.reset(); steps.e = 0; steps.stops = 30; render();
   });
 
   /* Rondes */
